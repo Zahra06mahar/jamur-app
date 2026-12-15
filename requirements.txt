@@ -1,0 +1,9 @@
+# GANTI versi scikit-learn, category_encoders, pandas, numpy dengan versi di Colab
+# (dicetak oleh colab_export.py / jalankan: !pip list | grep -E "scikit-learn|category|pandas|numpy|joblib")
+flask>=3.0
+gunicorn>=22.0
+scikit-learn==1.6.1
+category_encoders==2.8.1
+pandas==2.2.2
+numpy==2.0.2
+joblib==1.4.2

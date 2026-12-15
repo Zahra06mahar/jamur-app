@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Cek Kelayakan Konsumsi Jamur</h1>
+  <p>Isi 15 ciri fisik jamur, lalu model <b>Random Forest</b> menebak apakah jamur itu
+  <b>dapat dimakan</b> atau <b>beracun / tidak aman</b>, lengkap dengan persentase keyakinannya.</p>
+  <div class="warn"><b>Peringatan:</b> model dilatih dari data jamur hipotetis hasil simulasi, bukan jamur nyata.
+  Aplikasi ini hanya alat bantu belajar dan tidak menggantikan pakar mikologi.</div>
+  <div class="row">
+    <a class="btn" href="{{ url_for('cek') }}">Mulai cek jamur</a>
+    <a class="btn alt" href="{{ url_for('csv_massal') }}">Prediksi banyak jamur (CSV)</a>
+  </div>
+</div>
+<div class="card">
+  <h3>Cara kerja singkat</h3>
+  <ol>
+    <li>Isi ciri jamur (ukuran, tudung, bilah, batang, lingkungan). Pilih <i>tidak diketahui</i> bila tidak yakin.</li>
+    <li>Model menghitung peluang jamur beracun.</li>
+    <li><b>Ambang kehati-hatian</b>: bila peluang beracun mencapai {{ (batas_waspada*100)|round|int }}%, hasil dianggap tidak aman, walau model belum yakin.</li>
+  </ol>
+</div>
+{% endblock %}

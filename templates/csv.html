@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Prediksi banyak jamur (CSV)</h1>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<div class="card">
+  <p>Unggah CSV (maks 2 MB, 2000 baris) dengan kolom yang sama seperti form. Pemisah koma atau titik koma.
+  <a href="{{ url_for('contoh_csv') }}">Unduh contoh format</a>.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="berkas" accept=".csv,text/csv" required>
+    <div class="row">
+      <button class="btn" name="aksi" value="lihat">Prediksi dan tampilkan</button>
+      <button class="btn alt" name="aksi" value="unduh">Prediksi dan unduh CSV</button>
+    </div>
+  </form>
+</div>
+{% if hasil %}
+<div class="card"><b>{{ hasil.jumlah }} baris diproses.</b>
+  <ul>{% for s, n in hasil.ringkas.items() %}<li>{{ s }}: {{ n }}</li>{% endfor %}</ul></div>
+<div class="card scroll"><table>
+<tr>{% for c in hasil.kolom %}<th>{{ c }}</th>{% endfor %}</tr>
+{% for r in hasil.baris %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}
+</table><div class="small">Menampilkan maksimal 100 baris pertama. Unduh CSV untuk semuanya.</div></div>
+{% endif %}
+{% endblock %}

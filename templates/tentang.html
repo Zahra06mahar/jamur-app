@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tentang model</h1>
+<div class="card">
+  <table>
+    <tr><th>Model</th><td>Random Forest (criterion=gini, max_depth=20, n_estimators=250)</td></tr>
+    <tr><th>Data</th><td>Secondary Mushroom Dataset, UCI (id 848), 61.069 jamur hipotetis dari 173 spesies</td></tr>
+    <tr><th>Pembagian</th><td>48.855 data latih, 12.214 data uji, 15 ciri</td></tr>
+    <tr><th>Akurasi uji</th><td>1,0000 pada data simulasi (lihat keterbatasan)</td></tr>
+    <tr><th>Data kosong</th><td>Diisi kategori khusus <i>tidak diketahui</i></td></tr>
+  </table>
+</div>
+<div class="card">
+  <h3>Cara membaca hasil</h3>
+  <ul>
+    <li>Peluang beracun &ge; {{ (yakin*100)|round|int }}%: <b>beracun, model yakin</b>.</li>
+    <li>{{ (batas_waspada*100)|round|int }}% sampai {{ (yakin*100)|round|int }}%: <b>waspada</b>. Dianggap tidak aman (ambang kehati-hatian untuk menekan salah tebak beracun menjadi aman).</li>
+    <li>{{ (aman*100)|round|int }}% sampai {{ (batas_waspada*100)|round|int }}%: kemungkinan dapat dimakan, <b>kurang yakin</b>.</li>
+    <li>Di bawah {{ (aman*100)|round|int }}%: dapat dimakan menurut model.</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Keterbatasan</h3>
+  <ul>
+    <li>Data berasal dari simulasi, jadi akurasi 100% tidak berarti akurat pada jamur sungguhan.</li>
+    <li>Kelas <i>beracun</i> juga mencakup jamur yang kelayakannya tidak diketahui (artinya "tidak aman dimakan").</li>
+    <li>Model belum diuji pada spesies baru di luar data.</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Ciri paling berpengaruh</h3>
+  {% for n, v, w in importance %}
+    <div>{{ n }} <span class="small">({{ v }}%)</span></div>
+    <div class="bar imp"><i style="width:{{ w }}%"></i></div>
+  {% endfor %}
+</div>
+{% endblock %}

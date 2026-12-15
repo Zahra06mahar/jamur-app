@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Riwayat prediksi</h1>
+<p class="small">50 prediksi terakhir dari form web (tanpa data pribadi).{% if sementara %} Riwayat disimpan sementara dan terhapus saat layanan restart.{% endif %}</p>
+{% if not baris %}<div class="card">Belum ada prediksi.</div>{% else %}
+<div class="card scroll"><table>
+<tr><th>Waktu</th><th>Peluang beracun</th><th>Status</th><th>Ciri</th></tr>
+{% for w, inp, p, s in baris %}
+<tr><td>{{ w }}</td><td>{{ '%.1f'|format(p*100) }}%</td><td>{{ s }}</td>
+<td class="small">{% for k in kolom %}{{ inp.get(k) }}{{ ', ' if not loop.last }}{% endfor %}</td></tr>
+{% endfor %}</table></div>{% endif %}
+{% endblock %}

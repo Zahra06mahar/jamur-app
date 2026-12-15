@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Cek Kelayakan Jamur{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><nav>
+  <b>Cek Jamur</b>
+  <a href="{{ url_for('index') }}">Beranda</a>
+  <a href="{{ url_for('cek') }}">Cek Jamur</a>
+  <a href="{{ url_for('csv_massal') }}">Unggah CSV</a>
+  <a href="{{ url_for('riwayat') }}">Riwayat</a>
+  <a href="{{ url_for('tentang') }}">Tentang Model</a>
+</nav></header>
+<main>
+{% if dummy %}<div class="warn dummy"><b>MODEL CONTOH (DUMMY).</b> Hasil di bawah tidak bermakna. Ganti dengan model asli dari notebook UTS.</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer>Alat bantu belajar berbasis data simulasi (UCI Secondary Mushroom). Jangan pernah memakan jamur liar berdasarkan aplikasi ini.</footer>
+</body>
+</html>

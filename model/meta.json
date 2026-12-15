@@ -1,0 +1,161 @@
+{
+  "fitur": [
+    "diameter_tudung_cm",
+    "bentuk_tudung",
+    "permukaan_tudung",
+    "warna_tudung",
+    "memar_atau_berdarah",
+    "perlekatan_bilah",
+    "jarak_bilah",
+    "warna_bilah",
+    "tinggi_batang_cm",
+    "lebar_batang_mm",
+    "warna_batang",
+    "punya_cincin",
+    "jenis_cincin",
+    "habitat",
+    "musim"
+  ],
+  "numerik": {
+    "diameter_tudung_cm": {
+      "min": 0.38,
+      "max": 62.34,
+      "median": 5.86
+    },
+    "tinggi_batang_cm": {
+      "min": 0.0,
+      "max": 33.92,
+      "median": 5.95
+    },
+    "lebar_batang_mm": {
+      "min": 0.0,
+      "max": 103.91,
+      "median": 10.19
+    }
+  },
+  "kategori": {
+    "bentuk_tudung": [
+      "cembung",
+      "datar",
+      "bulat",
+      "lonceng",
+      "kerucut",
+      "cekung",
+      "lainnya"
+    ],
+    "permukaan_tudung": [
+      "beralur",
+      "mengkilap",
+      "tidak diketahui",
+      "lengket",
+      "bersisik",
+      "berdaging",
+      "halus",
+      "seperti kulit",
+      "lainnya (kode d)",
+      "keriput",
+      "berserat",
+      "seperti sutra"
+    ],
+    "warna_tudung": [
+      "jingga",
+      "merah",
+      "cokelat",
+      "abu-abu",
+      "hijau",
+      "putih",
+      "kuning",
+      "merah muda",
+      "ungu",
+      "krem",
+      "biru",
+      "hitam"
+    ],
+    "memar_atau_berdarah": [
+      "tidak",
+      "ya"
+    ],
+    "perlekatan_bilah": [
+      "bebas",
+      "tidak diketahui",
+      "menempel",
+      "menurun",
+      "berlekuk",
+      "menempel sempit",
+      "berpori",
+      "tidak ada"
+    ],
+    "jarak_bilah": [
+      "tidak diketahui",
+      "rapat",
+      "jarang",
+      "tidak ada"
+    ],
+    "warna_bilah": [
+      "putih",
+      "cokelat",
+      "merah muda",
+      "ungu",
+      "krem",
+      "abu-abu",
+      "kuning",
+      "hijau",
+      "merah",
+      "jingga",
+      "hitam",
+      "tidak ada"
+    ],
+    "warna_batang": [
+      "putih",
+      "kuning",
+      "cokelat",
+      "ungu",
+      "krem",
+      "biru",
+      "hijau",
+      "merah muda",
+      "merah",
+      "hitam",
+      "abu-abu",
+      "jingga",
+      "tidak ada"
+    ],
+    "punya_cincin": [
+      "ya",
+      "tidak"
+    ],
+    "jenis_cincin": [
+      "beralur",
+      "menggantung",
+      "cepat hilang",
+      "besar",
+      "tidak ada",
+      "dapat digeser",
+      "tidak diketahui",
+      "melebar",
+      "berzona"
+    ],
+    "habitat": [
+      "hutan",
+      "padang rumput",
+      "rumput",
+      "semak/padang gambut",
+      "daun-daun",
+      "jalan setapak",
+      "tempat limbah",
+      "perkotaan"
+    ],
+    "musim": [
+      "dingin",
+      "panas",
+      "gugur",
+      "semi"
+    ]
+  },
+  "label_beracun": "beracun",
+  "versi": {
+    "scikit-learn": "1.6.1",
+    "category_encoders": "2.13.0",
+    "pandas": "2.2.3"
+  }
+}

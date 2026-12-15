@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hasil {{ st.kode }}">
+  <h1>{{ st.judul }}</h1>
+  <div>{{ st.pesan }}</div>
+</div>
+{% for n in notes %}<div class="warn">{{ n }}</div>{% endfor %}
+{% if ragu %}<div class="warn"><b>Model ragu-ragu.</b> Peluang kedua kelas hampir seimbang, jadi tebakan ini lemah. Baca peluangnya, bukan hanya labelnya.</div>{% endif %}
+<div class="card">
+  <b>Peluang beracun: {{ '%.1f'|format(p*100) }}%</b> &nbsp;|&nbsp; Peluang dapat dimakan: {{ '%.1f'|format((1-p)*100) }}%
+  <div class="bar"><i style="width:{{ (p*100)|round(1) }}%"></i><span class="tanda" style="left:{{ (batas_waspada*100)|round(1) }}%"></span></div>
+  <div class="small">Garis hitam = ambang kehati-hatian ({{ (batas_waspada*100)|round|int }}%). Waktu proses prediksi: {{ '%.1f'|format(ms) }} ms.</div>
+</div>
+<div class="card">
+  <h3>Ciri yang kamu masukkan</h3>
+  <div class="scroll"><table>
+  {% for judul, kolom in kelompok %}{% for k in kolom %}
+    <tr><th>{{ nama(k) }}</th><td>{{ row[k] }}</td></tr>
+  {% endfor %}{% endfor %}
+  </table></div>
+</div>
+<div class="card">
+  <h3>Ciri yang paling berpengaruh pada model</h3>
+  <div class="small">Gambaran umum cara model bekerja (bukan penjelasan untuk satu jamur ini).</div>
+  {% for n, v, w in importance %}
+    <div>{{ n }} <span class="small">({{ v }}%)</span></div>
+    <div class="bar imp"><i style="width:{{ w }}%"></i></div>
+  {% endfor %}
+</div>
+<div class="row"><a class="btn" href="{{ url_for('cek') }}">Cek jamur lain</a>
+<a class="btn alt" href="{{ url_for('riwayat') }}">Lihat riwayat</a></div>
+{% endblock %}

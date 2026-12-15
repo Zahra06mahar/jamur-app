@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panduan: dari Colab sampai online di Render</title>
+<style>
+:root{--bg:#f2f5f4;--panel:#fff;--ink:#14201f;--mut:#58696a;--line:#d5dfdd;--acc:#0b6b63;--accbg:#dff1ee;--warn:#8a4b00;--warnbg:#fff1d6;--code:#101c1b;--codetx:#d6efe9}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1716;--panel:#16211f;--ink:#e4efed;--mut:#93a8a5;--line:#2a3a38;--acc:#5fcfc2;--accbg:#173431;--warn:#f0b866;--warnbg:#33260f;--code:#0a1211;--codetx:#c8ebe4}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 80px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}
+header.top{grid-column:1/-1;padding:8px 0 4px}
+header.top h1{font-size:2rem;margin:0 0 6px}
+header.top p{margin:0;color:var(--mut);max-width:62ch}
+aside{position:sticky;top:16px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;max-height:calc(100vh - 32px);overflow:auto}
+aside b{display:block;margin-bottom:6px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+aside label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:.9rem;cursor:pointer}
+aside a{color:inherit;text-decoration:none}
+aside a:hover{color:var(--acc)}
+input[type=checkbox]{margin-top:4px;accent-color:var(--acc)}
+main{min-width:0}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 16px}
+.step h2{margin:0 0 4px;font-size:1.3rem}
+.step h2 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--panel);font:700 .95rem system-ui;margin-right:8px;vertical-align:2px}
+.why{color:var(--mut);margin:0 0 12px}
+ol,ul{padding-left:1.3em}
+li{margin:4px 0}
+pre{position:relative;background:var(--code);color:var(--codetx);border-radius:8px;padding:12px 14px;overflow-x:auto;font:.85rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--accbg);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0;font-size:inherit}
+.cp{position:absolute;top:6px;right:6px;border:1px solid #3d5a56;background:#1c2f2d;color:#cfe;border-radius:6px;font-size:.75rem;padding:3px 9px;cursor:pointer}
+.note,.warn{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.note{background:var(--accbg)}
+.warn{background:var(--warnbg);color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Dari Colab sampai online di Render</h1>
+<p>Panduan 11 langkah untuk menayangkan aplikasi cek jamur (Flask + Random Forest) di Render, gratis dan tanpa kartu kredit. Centang tiap langkah yang sudah selesai di panel kiri.</p>
+</header>
+
+<aside>
+<b>Progres</b>
+<div class="bar"><i id="pb"></i></div>
+<div id="rail"></div>
+</aside>
+
+<main>
+<section class="step" id="s1"><h2><span>1</span>Export model dari Colab</h2>
+<p class="why">Model hidup di memori notebook. Website butuh file, jadi model disimpan dulu.</p>
+<ol>
+<li>Buka notebook jamur UTS di Colab, lalu <b>Runtime → Run all</b> sampai model Random Forest final selesai dilatih.</li>
+<li>Klik <b>+ Code</b> di paling bawah, lalu tempel seluruh isi <code>colab_export.py</code> (ada di folder proyek <code>jamur-app</code>).</li>
+<li>Ubah 4 baris variabel di bagian atas sel agar sama dengan nama variabel di notebook-mu (<code>MODEL</code>, <code>ENCODER</code>, <code>DF</code>, <code>LABEL_BERACUN</code>).</li>
+<li>Jalankan sel. File <code>model_jamur.zip</code> akan terunduh.</li>
+<li>Catat tiga hal yang dicetak: <b>Kelas model</b>, baris <b>Versi</b>, dan <b>Ukuran model.pkl</b>.</li>
+</ol>
+<div class="note">Kalau muncul error nama variabel tidak ditemukan, ganti nama di 4 baris itu, atau kirim sel pelatihanmu ke asisten untuk dicocokkan.</div>
+</section>
+
+<section class="step" id="s2"><h2><span>2</span>Cek ukuran model</h2>
+<p class="why">Paket gratis Render hanya punya 512 MB RAM, dan GitHub menolak satu file di atas 100 MB.</p>
+<p>Jalankan di Colab (menyimpan tanpa kompresi, mendekati ukuran di RAM):</p>
+<pre><code>import joblib, os
+joblib.dump(rf_best, "tes_besar.pkl")   # ganti rf_best dengan nama modelmu
+print(round(os.path.getsize("tes_besar.pkl") / 1e6, 1), "MB")</code></pre>
+<table>
+<tr><th>Hasil</th><th>Tindakan</th></tr>
+<tr><td>Di bawah sekitar 100 MB</td><td>Aman, lanjut ke langkah 3.</td></tr>
+<tr><td>Di atas itu</td><td>Latih ulang versi ringan, misalnya <code>n_estimators=100</code> dan <code>min_samples_leaf=2</code>. Evaluasi ulang (akurasi, recall beracun), export lagi, dan catat perubahannya di laporan.</td></tr>
+</table>
+</section>
+
+<section class="step" id="s3"><h2><span>3</span>Jalankan di laptop dan cocokkan dengan notebook</h2>
+<p class="why">Semua kesalahan lebih mudah diperbaiki di laptop daripada di server.</p>
+<ol>
+<li>Ekstrak <code>jamur-app.zip</code>. Ekstrak <code>model_jamur.zip</code> ke folder <code>jamur-app/model/</code> dan timpa isinya.</li>
+<li>Buka terminal di folder <code>jamur-app</code>, lalu jalankan:</li>
+</ol>
+<pre><code>python -m venv venv
+venv\Scripts\activate          # Mac/Linux: source venv/bin/activate
+pip install -r requirements.txt
+python app.py</code></pre>
+<ol start="3">
+<li>Buka <code>http://127.0.0.1:5001</code>. Spanduk merah <b>MODEL CONTOH</b> harus <b>tidak ada</b>. Kalau masih ada, isi folder <code>model/</code> belum tertimpa.</li>
+<li>Isi satu jamur yang juga kamu prediksi di notebook. Peluang beracunnya harus <b>sama</b>.</li>
+<li>Jalankan <code>pytest -q</code> di terminal kedua. Semua tes harus lolos.</li>
+</ol>
+</section>
+
+<section class="step" id="s4"><h2><span>4</span>Samakan versi pustaka</h2>
+<p class="why">Versi scikit-learn yang berbeda dari Colab bisa membuat model gagal dimuat.</p>
+<p>Buka <code>requirements.txt</code>, ganti dengan versi dari baris <b>Versi</b> pada langkah 1:</p>
+<pre><code>flask&gt;=3.0
+gunicorn&gt;=22.0
+scikit-learn==ISI.VERSI.DI.SINI
+category_encoders==ISI.VERSI.DI.SINI
+pandas==ISI.VERSI.DI.SINI
+numpy==ISI.VERSI.DI.SINI
+joblib==ISI.VERSI.DI.SINI</code></pre>
+<p>Python di Render diatur lewat file <code>render.yaml</code> (<code>PYTHON_VERSION</code>, sudah diisi 3.12). Kalau versi scikit-learn-mu gagal terpasang di Python itu, ubah angkanya di <code>render.yaml</code>.</p>
+</section>
+
+<section class="step" id="s5"><h2><span>5</span>Unggah proyek ke GitHub</h2>
+<p class="why">Render mengambil kode langsung dari GitHub dan menayangkan ulang setiap kali kamu push.</p>
+<ol>
+<li>Di github.com klik <b>New repository</b>. Nama <code>jamur-app</code>, pilih Public atau Private, <b>jangan</b> centang README.</li>
+<li>Di terminal folder <code>jamur-app</code>:</li>
+</ol>
+<pre><code>git init
+git add .
+git commit -m "Aplikasi cek kelayakan jamur"
+git branch -M main
+git remote add origin https://github.com/USERNAME/jamur-app.git
+git push -u origin main</code></pre>
+<p>Ganti <code>USERNAME</code> dengan nama akun GitHub-mu. Saat diminta login, gunakan jendela browser yang muncul atau Personal Access Token (kata sandi biasa tidak diterima).</p>
+<div class="warn">Pastikan <code>model/model.pkl</code>, <code>model/encoder.pkl</code>, dan <code>model/meta.json</code> ikut ter-commit. Cek di halaman repo GitHub-mu. Kalau <code>model.pkl</code> ditolak karena terlalu besar, kembali ke langkah 2.</div>
+</section>
+
+<section class="step" id="s6"><h2><span>6</span>Buat Web Service di Render</h2>
+<p class="why">Di sinilah aplikasimu dijalankan di internet.</p>
+<ol>
+<li>Buka render.com, klik <b>Get Started</b>, lalu daftar dengan akun GitHub.</li>
+<li>Klik <b>New +</b> lalu <b>Web Service</b>, pilih repo <code>jamur-app</code> (beri izin akses GitHub bila diminta).</li>
+<li>Isi formulir:</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>Kolom</th><th>Isi</th></tr>
+<tr><td>Name</td><td><code>jamur-app</code> (ini menentukan alamatnya)</td></tr>
+<tr><td>Region</td><td>Singapore (paling dekat dari Indonesia), bila tersedia</td></tr>
+<tr><td>Branch</td><td><code>main</code></td></tr>
+<tr><td>Runtime / Language</td><td>Python 3</td></tr>
+<tr><td>Build Command</td><td><code>pip install -r requirements.txt</code></td></tr>
+<tr><td>Start Command</td><td><code>gunicorn -w 1 --timeout 120 -b 0.0.0.0:$PORT app:app</code></td></tr>
+<tr><td>Instance Type</td><td><b>Free</b></td></tr>
+<tr><td>Environment Variables</td><td><code>PYTHON_VERSION</code> = <code>3.12</code></td></tr>
+</table></div>
+<ol start="4"><li>Klik <b>Create Web Service</b>.</li></ol>
+<div class="note">Cara cepat: karena ada <code>render.yaml</code> di repo, kamu juga bisa pilih <b>New + → Blueprint</b> lalu pilih repo. Isiannya terisi otomatis. Cek ulang bahwa instance type tetap Free.</div>
+<div class="warn"><code>-w 1</code> sengaja hanya satu worker. Tiap worker memuat model ke RAM, dan RAM gratis cuma 512 MB.</div>
+</section>
+
+<section class="step" id="s7"><h2><span>7</span>Pantau proses deploy</h2>
+<ol>
+<li>Render membuka halaman <b>Logs</b>. Tunggu build dan instalasi (beberapa menit untuk pertama kali).</li>
+<li>Deploy berhasil bila statusnya <b>Live</b> dan log menunjukkan layanan sudah berjalan.</li>
+<li>Alamatmu ada di bagian atas halaman, bentuknya <code>https://jamur-app-xxxx.onrender.com</code>.</li>
+<li>Buka <code>ALAMAT/health</code>. Harus tampil <code>"ok": true</code> dan <code>"dummy": false</code>.</li>
+</ol>
+</section>
+
+<section class="step" id="s8"><h2><span>8</span>Uji di lingkungan nyata</h2>
+<p class="why">Rubrik meminta bukti aplikasi berjalan baik di lingkungan nyata, bukan hanya di laptop. Simpan screenshot tiap hasil.</p>
+<div class="scroll"><table>
+<tr><th>Uji</th><th>Yang diharapkan</th></tr>
+<tr><td>Buka semua halaman dari menu</td><td>Semuanya terbuka tanpa error</td></tr>
+<tr><td>Jamur yang sama dengan notebook</td><td>Peluang sama dengan notebook</td></tr>
+<tr><td>Jamur beracun, ragu-ragu, dan dapat dimakan</td><td>Status berwarna sesuai ambang</td></tr>
+<tr><td>Input salah (angka negatif, kategori kosong)</td><td>Ditolak dengan pesan jelas</td></tr>
+<tr><td>Unggah CSV contoh</td><td>Kolom peluang dan status terisi</td></tr>
+<tr><td>Buka dari HP lewat data seluler</td><td>Tampilan rapi dan berfungsi</td></tr>
+<tr><td>Catat waktu proses di halaman hasil</td><td>Nilai (ms) untuk bagian kinerja laporan</td></tr>
+<tr><td>Buka lagi setelah 15 menit tidak dipakai</td><td>Awal lambat sekitar satu menit lalu normal (catat di laporan)</td></tr>
+</table></div>
+<p>Uji API dari terminal (ganti ALAMAT, dan isi JSON dengan 15 ciri sesuai <code>/contoh.csv</code>):</p>
+<pre><code>curl -X POST ALAMAT/api/predict -H "Content-Type: application/json" -d "{...}"</code></pre>
+</section>
+
+<section class="step" id="s9"><h2><span>9</span>Kalau ada masalah</h2>
+<div class="scroll"><table>
+<tr><th>Gejala</th><th>Penyebab umum</th><th>Solusi</th></tr>
+<tr><td>Build gagal saat memasang pustaka</td><td>Versi tidak tersedia untuk versi Python itu</td><td>Cek pesan di Logs; ubah <code>PYTHON_VERSION</code> atau versi di <code>requirements.txt</code></td></tr>
+<tr><td>Pesan kehabisan memori (out of memory) lalu layanan restart</td><td>Model terlalu besar untuk 512 MB</td><td>Latih ulang model ringan (langkah 2)</td></tr>
+<tr><td>Gagal memuat model atau hasil beda dengan notebook</td><td>Versi pustaka beda dengan Colab</td><td>Samakan versi (langkah 4)</td></tr>
+<tr><td>Layanan tidak merespons / port salah</td><td>Start Command tidak memakai <code>$PORT</code></td><td>Pakai persis perintah di langkah 6</td></tr>
+<tr><td>Halaman lama sekali pertama kali dibuka</td><td>Layanan gratis tertidur setelah 15 menit tanpa kunjungan</td><td>Normal. Buka dulu sebelum demo atau rekaman</td></tr>
+<tr><td>Riwayat hilang</td><td>Penyimpanan gratis bersifat sementara</td><td>Normal. Tulis di laporan sebagai keterbatasan</td></tr>
+<tr><td>Muncul spanduk MODEL CONTOH</td><td>Model asli belum ikut ter-commit</td><td>Periksa folder <code>model/</code> di GitHub, lalu push ulang</td></tr>
+</table></div>
+</section>
+
+<section class="step" id="s10"><h2><span>10</span>Memperbarui aplikasi</h2>
+<p class="why">Setelah perubahan kode, cukup kirim ke GitHub. Render menayangkan ulang otomatis.</p>
+<pre><code>git add .
+git commit -m "Perbaikan"
+git push</code></pre>
+<p>Catat bug yang kamu temukan dan cara memperbaikinya. Itu bahan untuk tabel debugging di laporan dan bagian testing di video.</p>
+</section>
+
+<section class="step" id="s11"><h2><span>11</span>Rekam video dan kumpulkan</h2>
+<ol>
+<li><b>Bangunkan aplikasi</b> dengan membuka alamatnya satu menit sebelum merekam.</li>
+<li>Rekam layar (Windows: <code>Win + G</code>, Mac: <code>Cmd + Shift + 5</code>, atau OBS Studio). Tunjukkan: platform dan proses deploy di Render, model dan perbandingan dengan notebook, antarmuka, input salah, CSV dan API, hasil tes, dan satu bug beserta perbaikannya.</li>
+<li>Lengkapi laporan PDF: isi semua bagian <code>[ISI]</code>, tempel screenshot, ganti penjelasan platform ke Render.</li>
+<li>Buat satu folder Google Drive berisi kode (zip), folder model, laporan PDF, dan video. Atur akses <b>siapa saja yang memiliki link</b> dan kirim URL folder ke e-learning.</li>
+</ol>
+<div class="note">Aplikasi ini alat bantu belajar berbasis data simulasi. Jangan pernah memakan jamur liar berdasarkan hasilnya.</div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('.step')),rail=document.getElementById('rail'),pb=document.getElementById('pb'),KEY='render-panduan';
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function upd(){var n=rail.querySelectorAll('input:checked').length;pb.style.width=(n/steps.length*100)+'%';try{var o={};rail.querySelectorAll('input').forEach(function(c){o[c.dataset.id]=c.checked});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  steps.forEach(function(s){
+    var l=document.createElement('label'),c=document.createElement('input'),a=document.createElement('a');
+    c.type='checkbox';c.dataset.id=s.id;c.checked=!!saved[s.id];c.onchange=upd;
+    a.href='#'+s.id;a.textContent=s.querySelector('h2').textContent.replace(/^\d+/,function(m){return m+'. '});
+    l.appendChild(c);l.appendChild(a);rail.appendChild(l);
+  });
+  document.querySelectorAll('pre').forEach(function(p){
+    var b=document.createElement('button');b.className='cp';b.textContent='Salin';
+    b.onclick=function(){var t=p.querySelector('code').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Tersalin'},function(){var r=document.createRange();r.selectNodeContents(p.querySelector('code'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Pilih lalu Ctrl+C'});setTimeout(function(){b.textContent='Salin'},1800)};
+    p.appendChild(b);
+  });
+  upd();
+})();
+</script>
+</body>
+</html>
